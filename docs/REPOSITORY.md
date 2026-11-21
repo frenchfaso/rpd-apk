@@ -23,6 +23,11 @@ Push-triggered builds use the pushed commit's pinned sources, so a reviewed
 device checkpoint is not silently mixed with new upstream releases. Scheduled
 and manually dispatched builds still check upstream releases before building.
 
+Build handoffs and failure diagnostics expire after one day. After a successful
+Pages deployment, the workflow removes its own internal handoffs. The public
+repository keeps the corresponding source archives. Start a fresh run to rebuild
+expired handoffs.
+
 This follows *published source packages*, not development commits. Unknown layouts, unsupported version formats, archive changes without version bumps, patch failures and failed tests stop publication. Changes to the official desktop dependency/recommendation set stop publication until `upstream-desktop-components.json` is reviewed; they do not automatically enter the hardware-independent allowlist. A maintainer must adapt incompatible upstream changes. Headless tests do not qualify physical touch/GPU/display behavior.
 
 Public key: `keys/rpd-apk.rsa.pub`. The private counterpart is held as an encrypted GitHub Actions secret, with a local backup outside Git. Repository write access and workflow changes must therefore be trusted. Actions are pinned to commit IDs. Local builds use a throwaway key by default.

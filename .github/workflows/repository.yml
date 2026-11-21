@@ -33,13 +33,6 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" ports/rpd-backlight-m10 ports/mesa
           cat kernel-update-status.json
           python3 scripts/update-upstream.py
-      - name: Retain kernel tracking decision
-        if: github.ref == 'refs/heads/main' && github.event_name != 'push'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: kernel-update-status
-          path: kernel-update-status.json
-          retention-days: 3
       - name: Allocate APK revision
         if: github.ref == 'refs/heads/main'
         run: |
@@ -87,13 +80,15 @@ jobs:
             -v "$PWD:/work:ro" -v "$PWD/out-security:/out" -w /work \
             alpine:edge sh scripts/runtime-security-build.sh "$PACKAGE"
           sudo chown -R "$(id -u):$(id -g)" out-security
-          git archive --format=tar.gz HEAD > "out-security/$PACKAGE/sources/rpd-apk-packaging.tar.gz"
           git rev-parse HEAD > "out-security/$PACKAGE/source-commit.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-runtime-${{ matrix.package }}
-          path: out-security/${{ matrix.package }}/
-          retention-days: 3
+          path: |
+            out-security/${{ matrix.package }}/
+            !out-security/${{ matrix.package }}/aarch64/APKINDEX.tar.gz
+          if-no-files-found: error
+          retention-days: 1
   kernel:
     needs: [prepare, qt6]
     runs-on: ubuntu-24.04-arm
@@ -114,13 +109,17 @@ jobs:
             -v "$PWD:/work:ro" -v "$PWD/out-kernel:/out" -w /work \
             alpine:edge sh scripts/kernel-security-build.sh
           sudo chown -R "$(id -u):$(id -g)" out-kernel
-          git archive --format=tar.gz HEAD > out-kernel/sources/rpd-apk-packaging.tar.gz
           git rev-parse HEAD > out-kernel/source-commit.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-kernel
-          path: out-kernel/
-          retention-days: 3
+          path: |
+            out-kernel/
+            !out-kernel/aarch64/APKINDEX.tar.gz
+            !out-kernel/proof/kernel.vmlinuz
+            !out-kernel/proof/kernel.board.dtb
+          if-no-files-found: error
+          retention-days: 1
           compression-level: 0
       - name: Retain failed kernel build diagnostics
         if: failure()
@@ -130,7 +129,7 @@ jobs:
           path: |
             out-kernel/proof/
             out-kernel/metrics/
-          retention-days: 3
+          retention-days: 1
   webkit:
     needs: [prepare, qt6]
     runs-on: ubuntu-24.04-arm
@@ -152,13 +151,15 @@ jobs:
             -v "$PWD:/work:ro" -v "$PWD/out-webkit:/out" -w /work \
             alpine:edge sh scripts/webkit-build.sh
           sudo chown -R "$(id -u):$(id -g)" out-webkit
-          git archive --format=tar.gz HEAD > out-webkit/sources/rpd-apk-packaging.tar.gz
           git rev-parse HEAD > out-webkit/source-commit.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-webkit
-          path: out-webkit/
-          retention-days: 3
+          path: |
+            out-webkit/
+            !out-webkit/aarch64/APKINDEX.tar.gz
+          if-no-files-found: error
+          retention-days: 1
           compression-level: 0
   build:
     needs: [prepare, qt6, runtime, kernel, webkit]
@@ -201,7 +202,8 @@ jobs:
         with:
           name: verified-test-build
           path: out/
-          retention-days: 3
+          if-no-files-found: error
+          retention-days: 1
   sign:
     if: github.ref == 'refs/heads/main'
     needs: [prepare, build]
@@ -267,3 +269,28 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  cleanup:
+    if: github.repository == 'frenchfaso/rpd-apk' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Remove internal artifacts after deployment
+        continue-on-error: true # Retention still expires the artifacts if cleanup fails.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          list="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100"
+          gh api --paginate "$list" --jq '
+            .artifacts[]
+            | select(.expired == false)
+            | select(.name == "native-runtime-polkit" or .name == "native-runtime-squeekboard"
+                  or .name == "native-kernel" or .name == "native-webkit" or .name == "verified-test-build")
+            | .id' > "$RUNNER_TEMP/rpd-handoffs"
+          while IFS= read -r id; do
+            case "$id" in ''|*[!0-9]*) exit 1 ;; esac
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+          done < "$RUNNER_TEMP/rpd-handoffs"

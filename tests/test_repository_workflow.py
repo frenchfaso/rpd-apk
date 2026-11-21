@@ -35,3 +35,20 @@ class RepositoryWorkflowTests(unittest.TestCase):
                 self.assertEqual(name, 'sign')
         self.assertIn('needs: [prepare, qt6, runtime, kernel, webkit]', self.jobs['build'])
         self.assertIn('name: verified-test-build', self.jobs['build'])
+
+    def test_publication_cleanup_is_separate_from_build_and_signing(self):
+        cleanup = self.jobs['cleanup']
+        self.assertIn("if: github.repository == 'frenchfaso/rpd-apk' && github.ref == 'refs/heads/main'", cleanup)
+        self.assertIn('needs: deploy', cleanup)
+        self.assertIn('repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100', cleanup)
+        self.assertNotIn('checkout', cleanup)
+        self.assertNotIn('github-pages', cleanup)
+        for name, body in self.jobs.items():
+            if 'actions: write' in body:
+                self.assertEqual(name, 'cleanup')
+
+    def test_build_handoffs_expire_and_packaging_sources_are_included_once(self):
+        self.assertEqual(set(re.findall(r'retention-days: (\d+)', self.text)), {'1'})
+        self.assertEqual(self.text.count('git archive --format=tar.gz HEAD'), 1)
+        self.assertIn('git archive --format=tar.gz HEAD > out/sources/rpd-apk-packaging.tar.gz',
+                      self.jobs['build'])
