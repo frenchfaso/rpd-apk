@@ -20,13 +20,6 @@ PATCHES = (
     'freedreno-504-xfb-linkage.patch',
     'freedreno-504-compute-boundary.patch',
     'freedreno-504-cached-blit.patch',
-    'ir3-barrier-registers-01-3906e5b1feea.patch',
-    'ir3-barrier-registers-02-3e36cf699eb0.patch',
-    'ir3-barrier-registers-03-551468ad68b1.patch',
-    'ir3-barrier-registers-04-6abd651a99bf.patch',
-    'ir3-barrier-registers-05-f028380b515d.patch',
-    'ir3-barrier-registers-06-1507102c2ad8.patch',
-    'ir3-barrier-registers-07-ea6b2f807d81.patch',
     'ir3-504-barrier-residency.patch',
     'musl-stacksize.patch',
 )
@@ -48,8 +41,8 @@ def customize(recipe, patches, revision):
     recipe = recipe.replace('arch="all"', 'arch="aarch64"')
     # Local patches follow the upstream patches. Fail rather than silently omit
     # them if Alpine changes the source layout.
-    assert recipe.count('\tllvm23.patch\n') == 1
-    recipe = recipe.replace('\tllvm23.patch\n', '\tllvm23.patch\n' +
+    assert recipe.count('\triscv64-tls.patch\n') == 1
+    recipe = recipe.replace('\triscv64-tls.patch\n', '\triscv64-tls.patch\n' +
                             ''.join('\t' + name + '\n' for name in patches))
     assert recipe.rstrip().endswith('"')
     recipe = recipe.rstrip()[:-1] + ''.join(

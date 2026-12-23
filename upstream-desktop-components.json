@@ -23,6 +23,7 @@
     "pcmanfm-pi",
     "pi-greeter",
     "pipewire",
+    "pipewire-libcamera",
     "pipewire-pulse",
     "pishutdown",
     "pkexec",
@@ -90,6 +91,9 @@
     "wfplug-wlist",
     "wlopm",
     "wlr-randr",
+    "xdg-desktop-portal",
+    "xdg-desktop-portal-gtk",
+    "xdg-desktop-portal-wlr",
     "xsettingsd",
     "xwayland"
   ],
@@ -137,9 +141,7 @@
     "xarchiver"
   ],
   "rpd-applications": [
-    "chromium",
-    "firefox",
-    "firefox-esr",
+    "browser-choice",
     "geany",
     "libwidevinecdm0",
     "rpi-chromium-mods",
@@ -207,10 +209,12 @@
     "rpd-wayland-extras"
   ],
   "rpd-recommended-software": [
+    "chromium",
     "claws-mail",
-    "code",
     "code-the-classics",
     "code-the-classics-2",
+    "firefox",
+    "firefox-esr",
     "kicad",
     "libreoffice-pi",
     "realvnc-vnc-viewer",

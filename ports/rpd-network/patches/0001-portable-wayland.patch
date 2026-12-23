@@ -53,16 +53,12 @@
  
 --- a/src/applet.c
 +++ b/src/applet.c
-@@ -194,8 +194,9 @@
+@@ -193,6 +193,6 @@
+ static void set_country (GObject *o, gpointer data)
  {
-     if (fork () == 0)
-     {
--        char *args[] = { "rpcc", "localisation", "on_set_wifi", NULL };
--        execvp ("rpcc", args);
-+        char *args[] = { "nm-connection-editor", NULL };
-+        execvp (args[0], args);
-+        _exit (127);
-     }
+-    char *args[] = { "rpcc", "localisation", "on_set_wifi", NULL };
++    char *args[] = { "nm-connection-editor", NULL };
+     g_spawn_async (NULL, args, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL);
  }
  
 --- a/src/applet-device-wifi.c

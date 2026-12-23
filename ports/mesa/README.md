@@ -9,7 +9,7 @@ and no crashes/timeouts or GPU errors. Public replay is repeatable, with two
 documented one-level image differences against A530. Physical desktop, suspend/resume and permanent boot checks pass on the M10.
 These tests do not establish Khronos conformance.
 
-Based on Alpine aports main/mesa at `5be9d1d4593ed639fe9e1905cee3a791de36bff3`.
+Based on Alpine aports main/mesa at `c164a9a2715b890deac136a22d69c8f90e5b7d85`.
 The upstream build options and subpackages are preserved, including llvmpipe.
 The package is aarch64-only with a revision offset of 1000.
 
@@ -25,11 +25,9 @@ The package is aarch64-only with a revision offset of 1000.
   without forcing completion waits or changing other GPUs' batching.
 - Cache the A504 fragment-coordinate shader used for in-bounds RGBA8/BGRA8
   NEAREST blits.
-- Backport the upstream IR3 register-budget series from
+- Mesa 26.3 includes the upstream IR3 register-budget series from
   [Mesa MR 43896](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/43896).
-  Seven patches retain their upstream commit IDs and attribution. The eighth
-  commit, `1cca5f65775b2ac55e55e42e094a17abb85dfe58`, is already in the base.
-  Upstream CI expectation changes are deliberately omitted. The series bounds
+  The A504-specific residency bound remains a local patch. The series bounds
   split register banks and the simultaneous waves of barrier workgroups.
 
 - Bound A504 simultaneous barrier residency more conservatively, retaining

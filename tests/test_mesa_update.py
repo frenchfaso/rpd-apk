@@ -21,13 +21,14 @@ class MesaUpdateTests(unittest.TestCase):
     def test_build_changes_require_review(self):
         for before, after in [('_llvmver=23', '_llvmver=24'),
                               ('-Dglx=dri', '-Dglx=disabled'),
-                              ('\tllvm23.patch\n', '\tnew.patch\n')]:
+                              ('\triscv64-tls.patch\n', '\tnew.patch\n')]:
             self.assertIn(before, self.reference)
             self.assertNotEqual(update.shape(self.reference),
                                 update.shape(self.reference.replace(before, after)))
 
     def test_release_and_archive_hash_can_advance(self):
-        newer = self.reference.replace('26.2.3', '26.2.4').replace('pkgrel=1\n', 'pkgrel=0\n')
+        version = update.field(self.reference, 'pkgver')
+        newer = self.reference.replace(version, version + '.1')
         import re
         newer = re.sub(r'^[0-9a-f]{128}(  mesa-)', 'a'*128 + r'\1', newer, flags=re.M)
         self.assertEqual(update.shape(self.reference), update.shape(newer))

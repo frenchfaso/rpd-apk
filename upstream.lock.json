@@ -40,24 +40,24 @@
     "pkgrel": 2
   },
   "wfplug-imenu": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/w/wfplug-imenu/wfplug-imenu_0.15.tar.xz",
-    "sha256": "5ec94d649c7b6712103e69c776844ce13a437c61f4a74cd52a24e1ebded3597f",
-    "sha512": "a86182dd661118e0c173f8504cdd91c1d4edfd5b08ef535553fad6e8ca5942a29dc6c79113a80d3da3d5132bd75705ff86274d58d3d4ae3a9e5ae033a5a92cec",
-    "filename": "wfplug-imenu_0.15.tar.xz",
-    "version": "0.15",
-    "source_version": "0.15",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/w/wfplug-imenu/wfplug-imenu_0.16.tar.xz",
+    "sha256": "8166fe5fce45b812ff2433fe86c0cf9ad754b38f4b4ba1316e7dec4134599e6a",
+    "sha512": "71997813a900f05415e94acaaa53ce89c4d057ec5464935ddbb4c87fec110f2ef13c80f8cc2926b659f789f633141d86d3fe5bc78294e0340a720eac798f9597",
+    "filename": "wfplug-imenu_0.16.tar.xz",
+    "version": "0.16",
+    "source_version": "0.16",
     "directory": "wfplug-imenu",
-    "pkgrel": 54
+    "pkgrel": 0
   },
   "pcmanfm-pi": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pcmanfm-pi/pcmanfm-pi_1.12.tar.xz",
-    "sha256": "c75a945720d3f804a20d8e1d570f190c65de0b368edb9db02fbb35ea5bf999a3",
-    "sha512": "ee178ca1ad262c735ee743e25f789d021afcd05c7a502a61eb7504d8df547b8a43dc5f788d88ae961a85a9ed80d59b156044d6daeffcdcb04e6e4cc14a0b3a8b",
-    "filename": "pcmanfm-pi_1.12.tar.xz",
-    "version": "1.12",
-    "source_version": "1.12",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pcmanfm-pi/pcmanfm-pi_1.13.tar.xz",
+    "sha256": "3b5ff6c4f175675b4724bce447e439ca4aeea00d0af1970c5431072b0f46d452",
+    "sha512": "4297ced7982773303ba8a81c1f3a34bfc0c3170fd3ed8f72ebd98090023dbbaef43b1aedd8b5c1333dc32747fad9c53c198f21b14601003b15c58bca008a7674",
+    "filename": "pcmanfm-pi_1.13.tar.xz",
+    "version": "1.13",
+    "source_version": "1.13",
     "directory": "pcmanfm-pi",
-    "pkgrel": 6
+    "pkgrel": 0
   },
   "pixtrix-theme": {
     "url": "https://archive.raspberrypi.com/debian/pool/main/p/pixtrix-theme/pixtrix-theme_0.7.tar.xz",
@@ -79,14 +79,14 @@
     "pkgrel": 126
   },
   "rpd-metas": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rpd-metas/rpd-metas_1.35.tar.xz",
-    "sha256": "3898e43e663429e8077aea6520b02dd1e0b0fd35bf6fac0a226774cc12521ff9",
-    "sha512": "7c84f328f85f97861b2d422c046a91ce31b4b4891aab923eefae4670a8462a8ab54bff5ae617c71b2b48f75c88105d68d1c34de8bbd704999711fa7c336c98f9",
-    "filename": "rpd-metas_1.35.tar.xz",
-    "version": "1.35",
-    "source_version": "1.35",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rpd-metas/rpd-metas_1.42.tar.xz",
+    "sha256": "b48a9b73c4fa9e8dbf9e29cde377b9884118814926d5b40a055665912a69251b",
+    "sha512": "05fbafaa9f8643e267fdc6413a085122d5bba2cf5b8983571dd3c16483222748cc2527279d17e23dbd304d45ccaa1e62cfb5011f330f758f485e5147211a750e",
+    "filename": "rpd-metas_1.42.tar.xz",
+    "version": "1.42",
+    "source_version": "1.42",
     "directory": "rpd-metas",
-    "pkgrel": 33
+    "pkgrel": 0
   },
   "pplug-ejecter": {
     "url": "https://archive.raspberrypi.com/debian/pool/main/p/pplug-ejecter/pplug-ejecter_1.20.tar.xz",
@@ -99,14 +99,14 @@
     "pkgrel": 39
   },
   "pplug-netman": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pplug-netman/pplug-netman_1.19.tar.xz",
-    "sha256": "ffe13210a7c033451df23b42664cbff9bb1deca58bc9ed9410cf49420f9de7aa",
-    "sha512": "ca4d78d36b19cff2100f7780293ce6c7f636ffa2208cccda220869b2c455e16da409e4258a8e8d48ba1636321c603380f2b81987a9aeebb3b67282ef16b1509a",
-    "filename": "pplug-netman_1.19.tar.xz",
-    "version": "1.19",
-    "source_version": "1.19",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pplug-netman/pplug-netman_1.21.tar.xz",
+    "sha256": "44da00545f4437ca54224e8585032be2edd1cf049fd01be1ebd23c6e0b012653",
+    "sha512": "8e0cbaae53c0612519b21d36f78e9622fbf7585288da2b08ddad7d6808ce18f8bc1443ecc43740960f6dee5d39afc4e8e04055c04a5ec1aeb13f6cbf9e01ab67",
+    "filename": "pplug-netman_1.21.tar.xz",
+    "version": "1.21",
+    "source_version": "1.21",
     "directory": "pplug-netman",
-    "pkgrel": 113
+    "pkgrel": 0
   },
   "pplug-volumepulse": {
     "url": "https://archive.raspberrypi.com/debian/pool/main/p/pplug-volumepulse/pplug-volumepulse_1.20.tar.xz",
@@ -119,24 +119,24 @@
     "pkgrel": 113
   },
   "pplug-batt": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pplug-batt/pplug-batt_1.12.tar.xz",
-    "sha256": "8f579748f71f87e8f45c4dd8ddadebb703137694b378bb116bf9772396f533ae",
-    "sha512": "9590a74a88ee84ea99e2d3e01e755fd39ab18f5402dc192765d9acfabec43f3268eb12b4d8749813f6f37c699a6599825e5ca57bf10131b0d0c1cdb1bb5b4671",
-    "filename": "pplug-batt_1.12.tar.xz",
-    "version": "1.12",
-    "source_version": "1.12",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pplug-batt/pplug-batt_1.13.tar.xz",
+    "sha256": "bb53fc6507e7a068e318c36a3dfc5ab07892b1a8e4a091e0845cb4eb686cbe14",
+    "sha512": "864280070b4dcffd573b81840bff13eb2ffb4a5fc02c800c41c6cc234911be7be0ccaa88b9654102369adaa3205d2fb3bd8cffc1a81c8e2acece94bde1dd6011",
+    "filename": "pplug-batt_1.13.tar.xz",
+    "version": "1.13",
+    "source_version": "1.13",
     "directory": "pplug-batt",
-    "pkgrel": 4
+    "pkgrel": 0
   },
   "pishutdown": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pishutdown/pishutdown_0.43.tar.xz",
-    "sha256": "f8534d13ae3fc7e850d7391abd81d7abf81034eb9682fa0a94dd3d7f105568c0",
-    "sha512": "8a6cd40d541c6f1a4434a148ba7d94b9aa704f30b3ada6a09b8bd33b360aec9bb1b62fa3982acd78f5a5a3b680f082ff82228c535d6d30f5ec4a88e94151a991",
-    "filename": "pishutdown_0.43.tar.xz",
-    "version": "0.43",
-    "source_version": "0.43",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pishutdown/pishutdown_0.44.tar.xz",
+    "sha256": "65e49af5f818823042c964c1ffec0f9a53ee12e3e66dc6ac28a0bdc127f23230",
+    "sha512": "b21e7bd16d29fed6f118f9ea67d9f0af7a8f39964050f4565ed3489ede94f26d5a0669f814181b5ad76b7e0f0449b137c4779773d4fdd4f6d8afea442355dfbf",
+    "filename": "pishutdown_0.44.tar.xz",
+    "version": "0.44",
+    "source_version": "0.44",
     "directory": "pishutdown",
-    "pkgrel": 95
+    "pkgrel": 0
   },
   "pi-greeter": {
     "version": "1.3",
@@ -158,34 +158,34 @@
     "pkgrel": 113
   },
   "pplug-menu": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pplug-menu/pplug-menu_1.27.tar.xz",
-    "sha256": "90e3e42ef5f7da9ac1229288330dba4d1482e214238d93aa62424cb6a46face9",
-    "sha512": "0fa501f68a55d96275f13b55cf8a2fd05c544313dac112b0f4ea5b4983df2f856362179933d6562b769c9bcba9bbf5800e016fda79b4ed678de1aef1d58f8794",
-    "filename": "pplug-menu_1.27.tar.xz",
-    "version": "1.27",
-    "source_version": "1.27",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pplug-menu/pplug-menu_1.28.tar.xz",
+    "sha256": "35b4424b8b5258018156634b2c8812a6730b7445e48fc8d8c331c21038c1c0b3",
+    "sha512": "cb53af5fa61eff182cb47076ea8584aa4318b9b2e14a05aebe45717c27a99854f9dba21f35f9d441a5a1cda0b02a69e31c4fc46af0dd0876821cc2355bf07cec",
+    "filename": "pplug-menu_1.28.tar.xz",
+    "version": "1.28",
+    "source_version": "1.28",
     "directory": "pplug-menu",
-    "pkgrel": 80
+    "pkgrel": 0
   },
   "rpcc": {
-    "version": "0.18",
-    "source_version": "0.18",
-    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rpcc/rpcc_0.18.tar.xz",
-    "sha256": "f3708eab6419bd4556310eabd56c596a4af70f5868bd99738e40c5b753676d4b",
-    "sha512": "d5e6cbcaa002c89b788ca7d6da82fc9a6ec70b60a7abe98f4468b777cafbaf78314fab7391b2080021d70653e7a7efd96296331b0a3de75b6b4c8540bad10ecd",
-    "filename": "rpcc_0.18.tar.xz",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rpcc/rpcc_0.22.tar.xz",
+    "sha256": "f9c28f21a4aa11414f499c3094e468b1020a8af8dae1969304e32bf3257cfe78",
+    "sha512": "2e5360434ca60c15a9b1f2988a8975c1ebb57ccf1b5b68ffdefe76f084bbca061950aee1bdf0141b8779b2d0c0a4b481f626dd9b5099113c6a59e17ac62b692c",
+    "filename": "rpcc_0.22.tar.xz",
+    "version": "0.22",
+    "source_version": "0.22",
     "directory": "rpcc",
-    "pkgrel": 118
+    "pkgrel": 0
   },
   "pipanel": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pipanel/pipanel_2.27.tar.xz",
-    "sha256": "99ac1f2940c2470a15bdaa350f2e250598b6a04f0b5393b6cf1db7e2051c4c75",
-    "sha512": "215e54445679ece1244669c30757618135586370030009927403f0ffdcfbe275839450d7bb7eac6e2615c349768d248f5aa973e002b62f9513327e5bcd8f7a59",
-    "filename": "pipanel_2.27.tar.xz",
-    "version": "2.27",
-    "source_version": "1:2.27",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/p/pipanel/pipanel_2.29.tar.xz",
+    "sha256": "79fa3762b70dae9331de274de69e9116217f7c417d083dab334fee034c5f30ba",
+    "sha512": "8b34ae7b04a885ec50e5be06e18e567b0dcbedf07cdb53af898a20822b90a66b7e3cba926a1582976d41ffb2d28b48067435351ccc01d2b2bf6b4e177422a778",
+    "filename": "pipanel_2.29.tar.xz",
+    "version": "2.29",
+    "source_version": "1:2.29",
     "directory": "appset",
-    "pkgrel": 5
+    "pkgrel": 0
   },
   "gui-runcmd": {
     "version": "0.3",
@@ -254,33 +254,34 @@
     "pkgrel": 113
   },
   "raindrop": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/r/raindrop/raindrop_1.24.tar.xz",
-    "sha256": "4da66a38b7b439994d150fe2ad246588974f09472adf6fa84b6f6b40ea0294a7",
-    "sha512": "ce3feebe79773de75d6f3e5eb777f7ae793e43e03e44eaee508f7366943f8f37b43f2fc48fe5b0d841e8ba3ee07b3ba72d23089c48b189007002a24c96399265",
-    "filename": "raindrop_1.24.tar.xz",
-    "version": "1.24",
-    "source_version": "1.24",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/r/raindrop/raindrop_1.25.tar.xz",
+    "sha256": "a262e1e4b8163be5622ba0bcd9420b748d99446f8c2d61eec4a2db0bece47e9c",
+    "sha512": "56b34c4220534ec5a74cfc04fb2cd0295463a14bb65426da36e60969a728e37fce21f4b3a93f9b40979ad68bc6a7b44de0300840a8667a3d42705ba269611851",
+    "filename": "raindrop_1.25.tar.xz",
+    "version": "1.25",
+    "source_version": "1.25",
     "directory": "raindrop",
-    "pkgrel": 54
+    "pkgrel": 0
   },
   "rpinters": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rpinters/rpinters_1.11.tar.xz",
-    "sha256": "c87e96ff52a37c2157b2f06ef781fc9a72cdb6a97b81f8f84dd4449e9b3fa94e",
-    "sha512": "cce703242bd4a64f769b957381901789eb34b89e46480ac8b4cc9b93f9b0326cd432636472c03ddf5bed3b6f1008e0674aa1826eb42d43ffd603c78fab68a897",
-    "filename": "rpinters_1.11.tar.xz",
-    "version": "1.11",
-    "source_version": "1.11",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rpinters/rpinters_1.13.tar.xz",
+    "sha256": "9396338642061639e1e16bf72c95cadcf74f852a6582df0d0c8c594c374e3757",
+    "sha512": "875810bd1d3d4a3135e9f1e6dc0d63c661ab6eb2bf84105a7adb830deb7eac2f3603165a81d52724e8032e09fa1387737b9ea089222bd93852ab261a0f1a46c1",
+    "filename": "rpinters_1.13.tar.xz",
+    "version": "1.13",
+    "source_version": "1.13",
     "directory": "rpinters",
-    "pkgrel": 113
+    "pkgrel": 0
   },
   "rp-bookshelf": {
-    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rp-bookshelf/rp-bookshelf_1.10.tar.xz",
-    "version": "1.10",
-    "sha256": "430ad5ac43f17930ce09890d9491f66014a4e46ccf12f9ec60a8fb9a7eb4d275",
-    "sha512": "eef0be3b73620f0c82b51a8ab39a99b11013fd321207cb115acca0fadb997b202a160daa62e1ebadca5c9d5730277aa6339899d8d98e9c73e428a9b46d5f5d33",
-    "filename": "rp-bookshelf_1.10.tar.xz",
+    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rp-bookshelf/rp-bookshelf_1.11.tar.xz",
+    "sha256": "f2efd4e1bd541a4462189c1e1e44e32d1e870738e4215c04cc92ab5712ec4c21",
+    "sha512": "6794e6d082974af3f595bbf391e36de612e9c9a93ef5766041cbf6f8938624a0c8c75538497955ce10f97d21dfad5a2c0ac3b04f17d10dab60f9754f9d667f07",
+    "filename": "rp-bookshelf_1.11.tar.xz",
+    "version": "1.11",
+    "source_version": "1.11",
     "directory": "bookshelf",
-    "pkgrel": 116
+    "pkgrel": 0
   },
   "rc-gui": {
     "url": "https://archive.raspberrypi.com/debian/pool/main/r/rc-gui/rc-gui_2.22.tar.xz",
@@ -319,14 +320,14 @@
     "pkgrel": 113
   },
   "rpi-chromium-mods": {
-    "version": "20260211",
-    "source_version": "20260211",
-    "pkgrel": 108,
-    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rpi-chromium-mods/rpi-chromium-mods_20260211.tar.xz",
-    "sha256": "f093f055105fb97dd8d987e19aac4ff3e0162fcef70c6ce2ebeda42325e30f33",
-    "sha512": "7bddb2dd77c88c5e734812b5caa869fce0cf80b6e2b1905e48066cdd1031ede3fd7929cd368f568f963f7434cee0e90d9012204e3b004fe3cdfd37f1174ef13b",
-    "filename": "rpi-chromium-mods_20260211.tar.xz",
-    "directory": "rpi-chromium-mods"
+    "url": "https://archive.raspberrypi.com/debian/pool/main/r/rpi-chromium-mods/rpi-chromium-mods_20261111.tar.xz",
+    "sha256": "75ff02f965a076ff29636fe8924bcc6eee7c9e9b991124dc8d8c7c148d94ee81",
+    "sha512": "79faaf27c886d7854350a8aa444736c53fdad48926a588f42bb35d09d97befba76704feb61d6f848b0c727cd0334f56451ae8a7fd8743c6769ea063fda6bbf00",
+    "filename": "rpi-chromium-mods_20261111.tar.xz",
+    "version": "20261111",
+    "source_version": "20261111",
+    "directory": "rpi-chromium-mods",
+    "pkgrel": 0
   },
   "qt6gtk2": {
     "url": "https://archive.raspberrypi.com/debian/pool/main/q/qt6gtk2/qt6gtk2_0.3.orig.tar.xz",

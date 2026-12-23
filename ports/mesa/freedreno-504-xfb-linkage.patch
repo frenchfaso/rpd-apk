@@ -1,9 +1,9 @@
 --- a/src/freedreno/ir3/ir3_shader.h
 +++ b/src/freedreno/ir3/ir3_shader.h
-@@ -426,6 +426,9 @@
-           * enabled
+@@ -439,6 +439,9 @@
+           * SYSTEM_VALUE_VIEW_INDEX sysval.
            */
-          unsigned force_dual_color_blend : 1;
+          unsigned sw_multiview : 1;
 +
 +         /* Reserve complete FS input slots for A5xx hardware stream-out. */
 +         unsigned has_xfb : 1;
@@ -46,10 +46,11 @@
  
 --- a/src/gallium/drivers/freedreno/a5xx/fd5_draw.c
 +++ b/src/gallium/drivers/freedreno/a5xx/fd5_draw.c
-@@ -69,6 +69,7 @@
+@@ -69,7 +69,8 @@
           .fs = ctx->prog.fs,
           .key = {
              .rasterflat = ctx->rasterizer->flatshade,
+             .msaa = ctx->framebuffer.samples > 1,
 +            .has_xfb = ir3_get_shader_info(ctx->prog.vs)->has_transform_feedback_varyings,
           },
           .clip_plane_enable = ctx->rasterizer->clip_plane_enable,
