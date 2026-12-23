@@ -105,6 +105,7 @@ build rpd-cpu-topology-m10
 # Exercise abuild's retention option before either expensive kernel build.
 test -f "$work/ports/rpd-cpu-topology-m10/src/topology.py"
 apk add --no-cache rpd-cpu-topology-m10
+sh scripts/m10-xml-compat.sh "$work"
 python3 "$work/scripts/m10-toolchain.py" install
 {
     /usr/lib/llvm23/bin/clang --version

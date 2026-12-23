@@ -1,0 +1,27 @@
+pkgname=libxml2-llvm23
+pkgver=2.13.9
+pkgrel=5
+pkgdesc="Legacy libxml2 runtime for the archived M10 kernel compiler"
+url="https://gitlab.gnome.org/GNOME/libxml2"
+arch="aarch64"
+license="MIT"
+depends="xz-libs zlib"
+options="!check !strip"
+source="https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/libxml2-$pkgver-r$pkgrel.apk"
+builddir="$srcdir"
+
+unpack() {
+    fetch || return 1
+    cd "$srcdir" || return 1
+    apk --keys-dir /usr/share/apk/keys/aarch64 verify "$srcdir/${source##*/}" || return 1
+    tar --ignore-zeros -xzf "$srcdir/${source##*/}" usr/lib/libxml2.so.$pkgver
+}
+
+package() {
+    install -Dm755 usr/lib/libxml2.so.$pkgver "$pkgdir/usr/lib/libxml2.so.$pkgver"
+    ln -s libxml2.so.$pkgver "$pkgdir/usr/lib/libxml2.so.2"
+}
+
+sha512sums="
+1456915a47f431181e0fa08ecea2cd3d76a93ff71a8ffc336929202c7cbeb41eae7a59448d161b8820e75b6089c0f6942ba93dcc2aebb33fc4766de172a0adde  libxml2-2.13.9-r5.apk
+"
